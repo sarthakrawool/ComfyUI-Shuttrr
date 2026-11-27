@@ -1,0 +1,20 @@
+[project]
+name = "comfyui-shuttrr"
+description = "Run Shuttrr's local MLX image and video models (Z-Image Turbo, H3-Image, Wan 2.2 5B, Wan 2.1 1.3B) from ComfyUI on a Mac. Shuttrr keeps its own process and memory; ComfyUI gets IMAGE and VIDEO outputs."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# HTTP uses the standard library; numpy, torch and Pillow come with ComfyUI. No torch pin.
+dependencies = []
+classifiers = ["Operating System :: MacOS"]
+
+[project.urls]
+Repository = "https://github.com/sarthakrawool/ComfyUI-Shuttrr"
+Documentation = "https://github.com/sarthakrawool/ComfyUI-Shuttrr#readme"
+"Bug Tracker" = "https://github.com/sarthakrawool/ComfyUI-Shuttrr/issues"
+
+[tool.comfy]
+PublisherId = ""   # set to your registry.comfy.org publisher id before publishing
+DisplayName = "Shuttrr"
+Icon = "https://raw.githubusercontent.com/sarthakrawool/ComfyUI-Shuttrr/main/assets/icon.png"
+includes = []

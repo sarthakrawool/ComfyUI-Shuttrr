@@ -1,0 +1,27 @@
+name: Publish to Comfy registry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pyproject.toml"]
+permissions:
+  issues: write
+jobs:
+  publish-node:
+    name: Publish custom node to registry
+    runs-on: ubuntu-latest
+    # Runs only once a registry token is added as the repo secret REGISTRY_ACCESS_TOKEN.
+    if: ${{ github.repository_owner == 'sarthakrawool' }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Skip when no registry token is set
+        id: tok
+        env:
+          T: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "No REGISTRY_ACCESS_TOKEN secret; skipping."; fi
+      - name: Publish Custom Node
+        if: steps.tok.outputs.ok == '1'
+        uses: Comfy-Org/publish-node-action@v1
+        with:
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
